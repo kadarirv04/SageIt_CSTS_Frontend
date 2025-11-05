@@ -1,0 +1,24 @@
+<div class="container" style="max-width:400px;margin:40px auto;">
+  <h2>Register</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field" style="margin-bottom:12px;">
+      <label>Username</label>
+      <input type="text" formControlName="username" class="input" style="width:100%;padding:8px;" />
+      <div *ngIf="form.controls.username.invalid && (form.controls.username.dirty || form.controls.username.touched)" style="color:#c00;font-size:12px;">Username is required</div>
+    </div>
+    <div class="field" style="margin-bottom:12px;">
+      <label>Email</label>
+      <input type="email" formControlName="email" class="input" style="width:100%;padding:8px;" />
+      <div *ngIf="form.controls.email.invalid && (form.controls.email.dirty || form.controls.email.touched)" style="color:#c00;font-size:12px;">Valid email is required</div>
+    </div>
+    <div class="field" style="margin-bottom:12px;">
+      <label>Password</label>
+      <input type="password" formControlName="password" class="input" style="width:100%;padding:8px;" />
+      <div *ngIf="form.controls.password.invalid && (form.controls.password.dirty || form.controls.password.touched)" style="color:#c00;font-size:12px;">Password is required (min 6 chars)</div>
+    </div>
+    <div *ngIf="error" style="color:#c00;margin-bottom:12px;">{{ error }}</div>
+    <div *ngIf="success" style="color:#090;margin-bottom:12px;">{{ success }}</div>
+    <button type="submit" [disabled]="form.invalid || loading" style="padding:8px 12px;">{{ loading ? 'Creating...' : 'Create account' }}</button>
+    <a routerLink="/login" style="margin-left:12px;">Back to login</a>
+  </form>
+</div>

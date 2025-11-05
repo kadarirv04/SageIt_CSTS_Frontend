@@ -1,0 +1,16 @@
+<div class="container" style="max-width:600px;margin:40px auto;">
+  <h2>Dashboard</h2>
+  <div *ngIf="user$ | async as user; else loading">
+    <p>Welcome, <strong>{{ user?.username }}</strong></p>
+    <p>
+      Roles:
+      <span *ngFor="let a of user?.authorities; let i = index">
+        {{ a?.authority }}<span *ngIf="i < (user?.authorities?.length ?? 0) - 1">, </span>
+      </span>
+    </p>
+    <button (click)="logout()" style="padding:8px 12px;">Logout</button>
+  </div>
+  <ng-template #loading>
+    <p>Loading...</p>
+  </ng-template>
+</div>
